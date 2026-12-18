@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "OmaLidom",
+  "name": "LIDOM",
+  "version": "1.0.0",
+  "author": "cjmontero",
+  "description": "Dominican Winter League (LIDOM) live scores, results, upcoming games, and standings",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "LIDOM",
+    "description": "Dominican Winter League (LIDOM) live scores, results, upcoming games, and standings",
+    "category": "Info",
+    "aliases": [
+      "lidom",
+      "baseball",
+      "beisbol"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "favoriteTeam": "",
+      "autoRefresh": true,
+      "refreshMinutes": 5
+    },
+    "schema": [
+      {
+        "key": "favoriteTeam",
+        "type": "enum",
+        "label": "Favorite team",
+        "options": [
+          "",
+          "AGU",
+          "ESC",
+          "EST",
+          "GIG",
+          "LIC",
+          "TOR"
+        ],
+        "defaultValue": "",
+        "description": "Pin a LIDOM team first in the bar pill and popup."
+      },
+      {
+        "key": "autoRefresh",
+        "type": "boolean",
+        "label": "Automatic background refresh",
+        "defaultValue": true,
+        "description": "Periodically fetch schedule and standings from statsapi.mlb.com over HTTPS."
+      },
+      {
+        "key": "refreshMinutes",
+        "type": "integer",
+        "label": "Refresh interval (minutes)",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 5
+      }
+    ]
+  }
+}
